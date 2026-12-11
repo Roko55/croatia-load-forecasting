@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import math
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -107,8 +108,10 @@ def figures(out, forecast, profiles, invest, cost_detail):
         years, necp, *series = zip(*invest[key])
         x = np.arange(len(years))
         ax.bar(x - .18, necp, .34, color=BLUE)
-        ax.bar(x + .18, np.median(series, axis=0), .34, color=RUST)
-        ax.set(ylim=(0, ymax), xticks=x, xticklabels=years)
+        sensitivity = np.median(series, axis=0)
+        ax.bar(x + .18, sensitivity, .34, color=RUST)
+        high = max(max(necp), sensitivity.max())
+        ax.set(ylim=(0, max(ymax, high * 1.08)), xticks=x, xticklabels=years)
         ax.set_title(title, loc="left")
         ax.tick_params(axis="x", length=0)
         ax.set_axisbelow(True)
@@ -139,7 +142,8 @@ def figures(out, forecast, profiles, invest, cost_detail):
     amounts = np.array([[premiums[year, model] for year in YEARS] for model in workflows])
     assert np.allclose(amounts.min(axis=0), 0)
     cmap = LinearSegmentedColormap.from_list("cost_premium", ("#FAF8FB", "#D7C6DF", "#9E7CB0", "#573963"))
-    b.imshow(amounts, cmap=cmap, vmin=0, vmax=32, aspect="auto")
+    color_max = max(32, math.ceil(amounts.max()))
+    b.imshow(amounts, cmap=cmap, vmin=0, vmax=color_max, aspect="auto")
     b.set(xticks=np.arange(5), xticklabels=YEARS, yticks=y, yticklabels=[],
           ylim=(11.5, -.5), xlabel="Million EUR/year at 2025 prices")
     b.tick_params(axis="both", which="both", length=0)
@@ -147,13 +151,14 @@ def figures(out, forecast, profiles, invest, cost_detail):
     for i, row in enumerate(amounts):
         for j, value in enumerate(row):
             b.text(j, i, f"{value:.1f}", ha="center", va="center", fontsize=8,
-                   color="white" if value >= 22 else "#27313B",
+                   color="white" if value >= color_max * 22 / 32 else "#27313B",
                    fontweight="bold" if value < .01 else "normal")
     save(fig, out, 5)
 
     fig, axes = plt.subplots(2, 3, figsize=(170/25.4, 102/25.4), sharey=True, layout="constrained")
+    premium_max = max(33, amounts.max() * 1.06)
     for ax, year in zip(axes.flat, YEARS):
-        ax.set(ylim=(-1.5, 33))
+        ax.set(ylim=(-1.5, premium_max))
         ax.set_title(year, loc="left")
         for marker, color, label in (("o", "#798790", "Other workflows"),
                                       ("s", BLUE, "TimesFM-3"),
