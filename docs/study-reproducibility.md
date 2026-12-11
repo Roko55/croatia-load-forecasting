@@ -8,6 +8,7 @@ Use the [version cited by the study](https://github.com/Roko55/croatia-load-fore
 | Check the recorded forecast replays | `python src/audit.py --check-reproduction` | Coverage, file identity and numerical tolerances for the saved replay report. This check reads the report. |
 | Generate the hourly forecasts again | [Benchmark reproduction guide](reproduction.md) | Model outputs from the original fitting or inference workflow. Allow separate time and dependencies for this step. |
 | Rebuild the demand inputs for H2RES | [H2RES import and reproduction guide](h2res-demand.md) | Twelve hourly demand inputs per planning year, with shared annual energy and sector additions. |
+| Rebuild the paper figures | [Paper figure renderer](../paper/) and the study data release | Six figures and two editable diagrams without running the forecasts or H2RES. |
 
 ## Check the archived scores
 
