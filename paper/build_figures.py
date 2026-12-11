@@ -89,7 +89,7 @@ def workflow(out, necp_count, price_cases):
         (92, 1, 137, 18, "Planning\nWorkflow-specific hourly load", "none"),
         (249, 1, 148, 18, "Dispatch\nCommon hourly load by year", "none"),
         (3, 23, 80, 29, "NECP", "none"),
-        (3, 59, 80, 29, "Sensitivity", "none"),
+        (3, 59, 80, 29, "Ceilings lifted", "none"),
     ])
 
 
@@ -121,7 +121,7 @@ def figures(out, forecast, profiles, invest, cost_detail, necp_count, timing_pat
         ax.set_axisbelow(True)
         ax.grid(axis="y")
     handles = [Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, RUST)]
-    fig.legend(handles, ["NECP" if necp_count == 5 else "NECP median", "Sensitivity median"],
+    fig.legend(handles, ["NECP" if necp_count == 5 else "NECP median", "Ceilings lifted (median)"],
                ncol=2, loc="outside lower center")
     save(fig, out, 4)
 
