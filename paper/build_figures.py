@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 import math
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -12,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 YEARS = (2030, 2035, 2040, 2045, 2050)
@@ -67,7 +69,7 @@ def schematic(out, number, width, height, nodes, edges, headings=()):
         svg_path.write_text(declaration + remainder.split(">", 1)[1], encoding="utf-8")
 
 
-def workflow(out):
+def workflow(out, necp_count, price_cases):
     pale = "#F3F5F6"
     schematic(out, 1, 400, 47, [
         (3, 5, 87, 36, "Archived 2023\nhourly forecast", pale),
@@ -76,11 +78,13 @@ def workflow(out):
         (309, 5, 88, 36, "Add future\nsector loads", "#EAE0F1"),
     ], [(0, 1), (1, 2), (2, 3)])
 
+    necp_note = "Fix the shared portfolio" if necp_count == 5 else "Fix each distinct portfolio"
+    price_note = " per price case" if price_cases == 2 else ""
     schematic(out, 2, 400, 95, [
         (92, 23, 137, 29, "Apply national ceilings\n60 planning runs", "#E6EFF3"),
-        (249, 23, 148, 29, "Fix the shared portfolio\n5 dispatch runs", "#E6EFF3"),
+        (249, 23, 148, 29, f"{necp_note}\n{necp_count} dispatch runs{price_note}", "#E6EFF3"),
         (92, 59, 137, 29, "Lift solar and wind ceilings\n60 planning runs", "#F5EBE3"),
-        (249, 59, 148, 29, "Fix each portfolio\n60 dispatch runs", "#F5EBE3"),
+        (249, 59, 148, 29, f"Fix each portfolio\n60 dispatch runs{price_note}", "#F5EBE3"),
     ], [(0, 1), (2, 3)], headings=[
         (92, 1, 137, 18, "Planning\nWorkflow-specific hourly load", "none"),
         (249, 1, 148, 18, "Dispatch\nCommon hourly load by year", "none"),
@@ -89,7 +93,7 @@ def workflow(out):
     ])
 
 
-def figures(out, forecast, profiles, invest, cost_detail):
+def figures(out, forecast, profiles, invest, cost_detail, necp_count, timing_path):
     fig, ax = plt.subplots(figsize=(170/25.4, 57/25.4), layout="constrained")
     for name, color in (("Dec–Feb", BLUE), ("Jun–Aug", RUST)):
         subset = [r[1:5] for r in profiles if r[0] == name]
@@ -117,7 +121,8 @@ def figures(out, forecast, profiles, invest, cost_detail):
         ax.set_axisbelow(True)
         ax.grid(axis="y")
     handles = [Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, RUST)]
-    fig.legend(handles, ["NECP", "Sensitivity median"], ncol=2, loc="outside lower center")
+    fig.legend(handles, ["NECP" if necp_count == 5 else "NECP median", "Sensitivity median"],
+               ncol=2, loc="outside lower center")
     save(fig, out, 4)
 
     fig, (a, b) = plt.subplots(1, 2, figsize=(170/25.4, 112/25.4), layout="constrained",
@@ -142,18 +147,29 @@ def figures(out, forecast, profiles, invest, cost_detail):
     amounts = np.array([[premiums[year, model] for year in YEARS] for model in workflows])
     assert np.allclose(amounts.min(axis=0), 0)
     cmap = LinearSegmentedColormap.from_list("cost_premium", ("#FAF8FB", "#D7C6DF", "#9E7CB0", "#573963"))
-    color_max = max(32, math.ceil(amounts.max()))
-    b.imshow(amounts, cmap=cmap, vmin=0, vmax=color_max, aspect="auto")
+    if amounts.max() <= 2:
+        display_amounts = 1000 * amounts
+        display_unit = "Thousand EUR/year at 2025 prices"
+        color_max = max(1, math.ceil(display_amounts.max()))
+    else:
+        display_amounts = amounts
+        display_unit = "Million EUR/year at 2025 prices"
+        color_max = max(32, math.ceil(display_amounts.max()))
+    b.imshow(display_amounts, cmap=cmap, vmin=0, vmax=color_max, aspect="auto")
     b.set(xticks=np.arange(5), xticklabels=YEARS, yticks=y, yticklabels=[],
-          ylim=(11.5, -.5), xlabel="Million EUR/year at 2025 prices")
+          ylim=(11.5, -.5), xlabel=display_unit)
     b.tick_params(axis="both", which="both", length=0)
     b.set_title("(b) Cost above annual minimum", loc="left")
-    for i, row in enumerate(amounts):
+    for i, row in enumerate(display_amounts):
         for j, value in enumerate(row):
             b.text(j, i, f"{value:.1f}", ha="center", va="center", fontsize=8,
                    color="white" if value >= color_max * 22 / 32 else "#27313B",
-                   fontweight="bold" if value < .01 else "normal")
+                   fontweight="bold" if amounts[i, j] < .000001 else "normal")
     save(fig, out, 5)
+
+    if timing_path.is_file():
+        dispatch_timing(out, timing_path, workflows)
+        return
 
     fig, axes = plt.subplots(2, 3, figsize=(170/25.4, 102/25.4), sharey=True, layout="constrained")
     premium_max = max(33, amounts.max() * 1.06)
@@ -175,6 +191,46 @@ def figures(out, forecast, profiles, invest, cost_detail):
     axes[1, 2].legend(handles, labels, loc="center")
     fig.supxlabel("Installed solar (GW)", fontsize=8.4)
     fig.supylabel("Cost premium (million EUR/year)", fontsize=8.4)
+    save(fig, out, 6)
+
+
+def dispatch_timing(out, path, workflows):
+    with path.open(newline="", encoding="utf-8-sig") as file:
+        rows = [row for row in csv.DictReader(file) if row["Scenario"] == "uncapped"]
+    cases = {(int(row["Year"]), row["Price"], row["Workflow"], int(row["Hour (UTC)"])): row
+             for row in rows}
+    expected = {(year, price, workflow, hour) for year in YEARS for price in ("base", "half")
+                for workflow in workflows for hour in range(24)}
+    if len(cases) != len(rows) or set(cases) != expected:
+        raise ValueError(f"{path}: expected complete and unique hourly means for both prices")
+
+    fig, axes = plt.subplots(len(YEARS), 2, figsize=(170/25.4, 127/25.4), sharex=True,
+                             sharey="col")
+    fig.subplots_adjust(left=.14, right=.97, bottom=.15, top=.92, wspace=.26, hspace=.23)
+    metrics = (("Market exports (MW)", "(a) Market exports (GW)", 1000),
+               ("Battery charging (MW)", "(b) Battery charging (MW)", 1))
+    for r, year in enumerate(YEARS):
+        axes[r, 0].set_ylabel(str(year), rotation=0, labelpad=19, va="center")
+        for c, (field, title, scale) in enumerate(metrics):
+            ax = axes[r, c]
+            for price, label, color in (("base", "Baseline price", "#684A79"),
+                                        ("half", "Lower export price", "#276D69")):
+                values = np.array([[float(cases[year, price, m, h][field]) / scale
+                                    for h in range(24)] for m in workflows])
+                x = np.arange(24)
+                ax.fill_between(x, values.min(axis=0), values.max(axis=0), color=color, alpha=.12, lw=0)
+                ax.plot(x, np.median(values, axis=0), label=label, color=color, lw=1.35)
+            ax.set(xlim=(0, 23), xticks=(0, 6, 12, 18, 23))
+            ax.grid(axis="y")
+            if r == 0:
+                ax.set_title(title, loc="left", fontsize=9, pad=8)
+    for c, (field, _, scale) in enumerate(metrics):
+        highest = max(float(row[field]) for row in rows) / scale
+        axes[0, c].set_ylim(0, max(1e-6, highest * 1.08))
+        axes[0, c].yaxis.set_major_locator(MaxNLocator(nbins=3))
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, .012), ncol=2, fontsize=8.4)
+    fig.text(.56, .064, "Hour of day (UTC)", ha="center", fontsize=8.4)
     save(fig, out, 6)
 
 
@@ -224,6 +280,17 @@ def load_figure_data(data):
 
 def render_from_tables(data, out):
     inputs = load_figure_data(data)
+    provenance = data / "corrected_planning_provenance.json"
+    necp_count, price_cases = 5, 1
+    if provenance.is_file():
+        design = json.loads(provenance.read_text(encoding="utf-8-sig"))
+        groups = design["portfolio_groups"]["necp"]
+        if set(groups) != set(map(str, YEARS)):
+            raise ValueError("The study design must describe the NECP portfolio groups for all five years")
+        necp_count = sum(len(groups[str(year)]) for year in YEARS)
+        if not 5 <= necp_count <= 60:
+            raise ValueError("The design must have between five and sixty NECP portfolios")
+        price_cases = 2
     out.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Arial","DejaVu Sans"],
                          "font.size":8.4,"pdf.fonttype":42,"svg.fonttype":"none","axes.spines.top":False,
@@ -232,8 +299,8 @@ def render_from_tables(data, out):
                          "text.color":"#243746", "xtick.color":"#405764", "ytick.color":"#405764",
                          "xtick.major.size":2.5, "ytick.major.size":2.5, "grid.color":"#E3EAEE",
                          "grid.linewidth":.6, "axes.axisbelow":True, "legend.frameon":False})
-    workflow(out)
-    figures(out, *inputs)
+    workflow(out, necp_count, price_cases)
+    figures(out, *inputs, necp_count, data / "dispatch_timing.csv")
 
 
 def main():

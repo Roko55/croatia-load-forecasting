@@ -16,12 +16,12 @@ The script writes `Fig1` through `Fig6` as PDF, SVG and PNG, and writes the two 
 | Figure | Source | Data used |
 |---|---|---|
 | 1. Constructing planning demand | Diagram defined in the renderer | Forecast, subtraction of historical sector loads, scaling and addition of future sector loads |
-| 2. Experiment design | Diagram defined in the renderer | Planning and fixed-portfolio dispatch in the two scenarios |
+| 2. Experiment design | Diagram defined in the renderer and `corrected_planning_provenance.json` | Planning and fixed-portfolio dispatch in the two scenarios, with dispatch counts from the verified portfolio groups |
 | 3. Seasonal hourly demand | `profiles.csv` | 2030 winter and summer minima, medians and maxima by UTC hour |
 | 4. Installed capacity and battery additions | `solar.csv`, `wind.csv`, `battery.csv` | NECP outcome and median over twelve sensitivity portfolios per year |
 | 5. Retrospective error and annual cost | `forecast.csv`, `cost_detail.csv` | Raw and shape MAE, plus each portfolio's annual net cost above its year's minimum |
-| 6. Installed solar and annual cost | `cost_detail.csv` | Installed solar and cost above the annual minimum, by portfolio and year |
+| 6. When dispatch differs | `dispatch_timing.csv` | Market exports and battery charging by hour of day, year, workflow and price case |
 
-Costs are annual values in million euros at 2025 prices. Figure 5 and Figure 6 use the values for fixed portfolios tested under common hourly demand after lifting the wind and solar ceilings. The absolute cost and the difference from the annual minimum are separate columns in the release.
+Stored costs are annual values in million euros at 2025 prices. Figure 5 expresses small differences in thousands of euros per year to preserve their resolution. Figures 5 and 6 use the portfolios selected after lifting the wind and solar ceilings and dispatched under common hourly demand. Figure 5 reports the baseline costs and Fig. 6 compares the two export tariffs. The data release records the absolute cost and the premium above the annual minimum as separate columns.
 
 The data release also includes the full-precision tables behind the paper, together with a data dictionary and run manifest. [Reproducing the forecast benchmark](../docs/study-reproducibility.md) and rerunning the H2RES investment and dispatch model are separate steps. The latter requires the pinned model implementation, compatible solver and case-specific inputs.
