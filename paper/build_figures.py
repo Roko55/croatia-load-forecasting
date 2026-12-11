@@ -86,8 +86,8 @@ def workflow(out, necp_count, price_cases):
         (92, 59, 137, 29, "Lift solar and wind ceilings\n60 planning runs", "#F5EBE3"),
         (249, 59, 148, 29, f"Fix each portfolio\n60 dispatch runs{price_note}", "#F5EBE3"),
     ], [(0, 1), (2, 3)], headings=[
-        (92, 1, 137, 18, "Planning\nWorkflow-specific hourly load", "none"),
-        (249, 1, 148, 18, "Dispatch\nCommon hourly load by year", "none"),
+        (92, 1, 137, 18, "Choose investments\nEach model’s demand", "none"),
+        (249, 1, 148, 18, "Test operation\nSame demand for all", "none"),
         (3, 23, 80, 29, "NECP", "none"),
         (3, 59, 80, 29, "Ceilings lifted", "none"),
     ])
@@ -159,7 +159,7 @@ def figures(out, forecast, profiles, invest, cost_detail, necp_count, timing_pat
     b.set(xticks=np.arange(5), xticklabels=YEARS, yticks=y, yticklabels=[],
           ylim=(11.5, -.5), xlabel=display_unit)
     b.tick_params(axis="both", which="both", length=0)
-    b.set_title("(b) Cost above annual minimum", loc="left")
+    b.set_title("(b) Extra annual cost", loc="left")
     for i, row in enumerate(display_amounts):
         for j, value in enumerate(row):
             b.text(j, i, f"{value:.1f}", ha="center", va="center", fontsize=8,
