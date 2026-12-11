@@ -2,6 +2,8 @@
 
 This project compares 12 models of Croatian hourly electricity demand and uses their forecast shapes to build capacity-planning inputs for H2RES. Within each planning year, all models share the same annual electricity and the same road charging, heating and cooling assumptions. The comparison isolates differences in the remaining hourly demand.
 
+[Study reproduction map](docs/study-reproducibility.md) · [Rebuild the paper figures from the data release](paper/)
+
 ## H2RES demand inputs
 
 [Download the hourly profiles](results/planning/h2res/) · [H2RES import and reproduction guide](docs/h2res-demand.md) · [Planning methodology and sources](docs/planning.md)
