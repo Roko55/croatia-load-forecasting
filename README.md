@@ -10,6 +10,8 @@ The package covers **2030, 2035, 2040, 2045 and 2050**. Each year contains 12 pr
 
 ![Weekly demand and annual peak ranges for the five planning years](results/planning/h2res/planning-years.png)
 
+[Rebuild the two shared demand profiles](docs/h2res-demand.md#rebuild-the-two-shared-demand-profiles) for each investment date and verify their annual energy, peak demand and peak hour with `python src/rebuild_test_demand.py`.
+
 ## H2RES investment decisions and trade
 
 [Capacity, physical trade and solver checks](results/planning_outcomes/) cover all 120 planning runs. Run `python results/planning_outcomes/verify.py` from the repository root to verify portfolio grouping, compare exports and test how the weight of the last year affects discounted costs.

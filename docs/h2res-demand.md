@@ -40,6 +40,24 @@ The shaded band spans the minimum and maximum across the 12 total profiles in ea
 
 The [annual and road source register](../data/planning/sources.json) identifies the input tables, selections and hashes. The [Hotmaps register](../data/planning/hotmaps-sources.json) identifies the exact profile datasets for households and services. The [scenario configuration](../configs/planning.json) records the extracted annual values. The [planning methodology](planning.md#consolidated-planning-case) discusses assumptions and sensitivity options, including fixed versus flexible charging, the household hot-water budget and the use of useful thermal profiles as proxies for electric load timing.
 
+## Rebuild the two shared demand profiles
+
+The 60 planning profiles use forecasts. The ten profiles used to compare fixed portfolios instead start from **measured Croatian demand in 2023**. Each test uses one shared series per planning year for every portfolio. These series are scenario inputs, not observations of future demand.
+
+From the repository root, use Python 3.12 or later with the standard library.
+
+```sh
+python src/rebuild_test_demand.py --write
+```
+
+The [script](../src/rebuild_test_demand.py) uses the source and SHA-256 recorded in [the ENTSO-E register](../data/entsoe-sources.json). It downloads the 2023 file into `data/cache/` if missing. If the source is unavailable, supply the matching `monthly_hourly_load_values_2023.csv` in that folder or use `--cache PATH_TO_DIRECTORY`. Original measurements and reconstructed hourly series are not distributed here.
+
+1. Extract the 8,760 Croatian hours in UTC. Subtract the three hourly deductions in [reference-2023.csv.gz](../results/planning/reference-2023.csv.gz). Both schedules use these same deductions.
+2. Scale the residual to the planning year's baseline energy in the manifest. Add the three columns for road charging, heating including hot water, and cooling from the corresponding annual file. The **main** test uses [year-round passenger patterns and temperature-based thermal schedules](../results/planning/). The **restored** test uses [seasonal passenger and Hotmaps schedules](../results/planning/h2res/). Commercial charging is unchanged.
+3. Check annual MWh, peak MW and the UTC hour of the peak against the [archived checks](../results/planning_outcomes/test_demand_checks.json). Peak dates refer to the 2023 timeline. The numeric tolerances are 0.001 MWh and 0.000001 MW. With `--write`, the five CSV files under `work/test-demand/` each contain the reference timestamp, main MW and restored MW. Omit the flag for checks only.
+
+This reconstructs the demand inputs without solving the investment or dispatch models.
+
 ## Reproduce the inputs and figures
 
 From the repository root with Python 3.12:
