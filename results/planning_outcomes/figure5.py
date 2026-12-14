@@ -52,6 +52,7 @@ def draw(output=ROOT, audit=False):
         ax=panel(.221+.414*j,.069,.334,.376,title)
         ax.grid(axis="x",color="#dce5eb",lw=.6)
         v=[float(cap["uncapped",2050,m][fields[j]])/1000 for m in models]
+        ax.axvline(v[models.index("Calendar baseline")], color="#8295a1", lw=.85, zorder=2)
         ax.scatter(v,range(len(v)),s=16,color=ORANGE,zorder=3)
         ax.set_yticks(range(len(v)),models if j==0 else [""]*len(v))
         ax.set_ylim(11.62,-.62)

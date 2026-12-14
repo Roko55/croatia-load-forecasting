@@ -63,6 +63,30 @@ def audit():
         print(m, [round(100*(float(flows["necp",y,m]["Physical exports (TWh)"]) /
                             float(flows["necp",y,CAL]["Physical exports (TWh)"])-1), 3) for y in YEARS])
     data = read("../costs/annual_costs.csv")
+    dispatch = read("dispatch_checks.csv")
+    def key(r):
+        return r["schedule"], r["price"], r["year"], r["model"]
+    reference = {key(r): float(r["annual_net_EUR"]) for r in data}
+    assert len(reference) == len(dispatch) == len(set(map(key,dispatch))) == 325
+    for row in dispatch:
+        objective = float(row["objective_annual_EUR"])
+        assert abs(objective - reference[key(row)]) < .001
+        assert row["status"] == "2" and float(row["max_violation"]) < 1e-10
+        assert abs(objective - float(row["market_net_EUR"]) - float(row["other_EUR"])) < .001
+    tests = read("dispatch_trade.csv")
+    trade = {(int(r["year"]),r["model"]):r for r in tests}
+    assert len(tests) == len(trade) == 65
+    for y in YEARS:
+        for field in ("physical_export_TWh","physical_import_TWh"):
+            necp = float(trade[y,"Shared NECP"][field])
+            vals = [float(trade[y,m][field]) for m in models]
+            if field == "physical_export_TWh":
+                assert min(vals) > necp
+                if y == 2040:
+                    print("2040 exports (TWh), NECP and range without ceilings:", necp, min(vals), max(vals))
+            else:
+                assert max(vals) < necp
+    print("PASS: 325 dispatch objectives and 65 shared-demand trade records.")
     for schedule in ("main", "restored"):
         annual = {(int(r["year"]),r["model"]):float(r["annual_net_EUR"]) for r in data
                   if r["price"] == "base" and r["schedule"] == schedule and r["capacity"] == "without ceilings"}
