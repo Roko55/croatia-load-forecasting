@@ -1,0 +1,131 @@
+schedule,price,year,model,hours,import_limit_hours,export_limit_hours,either_limit_hours,either_limit_hours_at_1MW
+main,base,2030,Shared NECP,8760,3,0,3,3
+main,base,2050,TimesFM-3,8760,4,2243,2247,2247
+main,base,2035,Shared NECP,8760,5,6,11,11
+main,base,2040,Shared NECP,8760,5,171,176,176
+main,base,2045,Shared NECP,8760,13,184,197,197
+main,base,2050,Shared NECP,8760,22,297,319,320
+main,base,2030,Calendar baseline,8760,2,1446,1448,1448
+main,base,2030,Chronos-2,8760,2,1472,1474,1476
+main,base,2030,MLP,8760,2,1455,1457,1457
+main,base,2030,GAM,8760,2,1456,1458,1459
+main,base,2030,LightGBM,8760,2,1457,1459,1459
+main,base,2030,LSTM,8760,2,1467,1469,1469
+main,base,2030,N-HiTS,8760,2,1458,1460,1460
+main,base,2030,Random Forest,8760,2,1451,1453,1453
+main,base,2030,SARIMAX,8760,2,1453,1455,1456
+main,base,2030,TCN,8760,2,1445,1447,1448
+main,base,2030,TFT,8760,2,1455,1457,1457
+main,base,2030,TimesFM-3,8760,2,1453,1455,1456
+main,base,2035,Calendar baseline,8760,6,1279,1285,1287
+main,base,2035,Chronos-2,8760,6,1307,1313,1313
+main,base,2035,MLP,8760,6,1287,1293,1293
+main,base,2035,GAM,8760,6,1288,1294,1294
+main,base,2035,LightGBM,8760,6,1288,1294,1294
+main,base,2035,LSTM,8760,6,1300,1306,1306
+main,base,2035,N-HiTS,8760,6,1289,1295,1295
+main,base,2035,Random Forest,8760,6,1285,1291,1291
+main,base,2035,SARIMAX,8760,6,1285,1291,1292
+main,base,2035,TCN,8760,6,1275,1281,1281
+main,base,2035,TFT,8760,6,1287,1293,1293
+main,base,2035,TimesFM-3,8760,6,1285,1291,1292
+main,base,2040,Calendar baseline,8760,4,2204,2208,2209
+main,base,2040,Chronos-2,8760,3,2134,2137,2138
+main,base,2040,MLP,8760,3,2203,2206,2208
+main,base,2040,GAM,8760,3,2200,2203,2206
+main,base,2040,LightGBM,8760,3,2200,2203,2204
+main,base,2040,LSTM,8760,3,2212,2215,2217
+main,base,2040,N-HiTS,8760,3,2214,2217,2221
+main,base,2040,Random Forest,8760,3,2204,2207,2210
+main,base,2040,SARIMAX,8760,4,2201,2205,2205
+main,base,2040,TCN,8760,4,2193,2197,2198
+main,base,2040,TFT,8760,3,2218,2221,2223
+main,base,2040,TimesFM-3,8760,4,2224,2228,2230
+main,base,2045,Calendar baseline,8760,5,2249,2254,2255
+main,base,2045,Chronos-2,8760,5,2197,2202,2202
+main,base,2045,MLP,8760,5,2271,2276,2276
+main,base,2045,GAM,8760,5,2263,2268,2269
+main,base,2045,LightGBM,8760,5,2270,2275,2275
+main,base,2045,LSTM,8760,5,2275,2280,2280
+main,base,2045,N-HiTS,8760,5,2268,2273,2275
+main,base,2045,Random Forest,8760,5,2266,2271,2272
+main,base,2045,SARIMAX,8760,5,2245,2250,2250
+main,base,2045,TCN,8760,5,2249,2254,2254
+main,base,2045,TFT,8760,5,2278,2283,2283
+main,base,2045,TimesFM-3,8760,5,2274,2279,2281
+main,base,2050,Calendar baseline,8760,4,2229,2233,2234
+main,base,2050,Chronos-2,8760,4,2158,2162,2162
+main,base,2050,MLP,8760,4,2237,2241,2241
+main,base,2050,GAM,8760,4,2224,2228,2228
+main,base,2050,LightGBM,8760,4,2238,2242,2244
+main,base,2050,LSTM,8760,4,2249,2253,2255
+main,base,2050,N-HiTS,8760,4,2234,2238,2239
+main,base,2050,Random Forest,8760,4,2237,2241,2241
+main,base,2050,SARIMAX,8760,4,2210,2214,2215
+main,base,2050,TCN,8760,4,2228,2232,2233
+main,base,2050,TFT,8760,4,2248,2252,2253
+restored,base,2030,Shared NECP,8760,0,1,1,1
+restored,base,2050,LightGBM,8760,0,2188,2188,2189
+restored,base,2035,Shared NECP,8760,0,2,2,2
+restored,base,2040,Shared NECP,8760,0,150,150,150
+restored,base,2045,Shared NECP,8760,0,146,146,146
+restored,base,2050,Shared NECP,8760,3,268,271,272
+restored,base,2030,Calendar baseline,8760,0,1421,1421,1423
+restored,base,2030,Chronos-2,8760,0,1451,1451,1451
+restored,base,2030,MLP,8760,0,1431,1431,1433
+restored,base,2030,GAM,8760,0,1433,1433,1433
+restored,base,2030,LightGBM,8760,0,1434,1434,1434
+restored,base,2030,LSTM,8760,0,1444,1444,1446
+restored,base,2030,N-HiTS,8760,0,1434,1434,1434
+restored,base,2030,Random Forest,8760,0,1425,1425,1428
+restored,base,2030,SARIMAX,8760,0,1426,1426,1429
+restored,base,2030,TCN,8760,0,1419,1419,1419
+restored,base,2030,TFT,8760,0,1430,1430,1433
+restored,base,2030,TimesFM-3,8760,0,1427,1427,1429
+restored,base,2035,Calendar baseline,8760,0,1270,1270,1270
+restored,base,2035,Chronos-2,8760,0,1293,1293,1294
+restored,base,2035,MLP,8760,0,1272,1272,1272
+restored,base,2035,GAM,8760,0,1272,1272,1272
+restored,base,2035,LightGBM,8760,0,1273,1273,1273
+restored,base,2035,LSTM,8760,0,1286,1286,1286
+restored,base,2035,N-HiTS,8760,0,1277,1277,1277
+restored,base,2035,Random Forest,8760,0,1272,1272,1272
+restored,base,2035,SARIMAX,8760,0,1272,1272,1272
+restored,base,2035,TCN,8760,0,1265,1265,1266
+restored,base,2035,TFT,8760,0,1272,1272,1272
+restored,base,2035,TimesFM-3,8760,0,1272,1272,1272
+restored,base,2040,Calendar baseline,8760,0,2155,2155,2155
+restored,base,2040,Chronos-2,8760,0,2082,2082,2085
+restored,base,2040,MLP,8760,0,2159,2159,2159
+restored,base,2040,GAM,8760,0,2158,2158,2159
+restored,base,2040,LightGBM,8760,0,2156,2156,2157
+restored,base,2040,LSTM,8760,0,2166,2166,2168
+restored,base,2040,N-HiTS,8760,0,2171,2171,2172
+restored,base,2040,Random Forest,8760,0,2159,2159,2159
+restored,base,2040,SARIMAX,8760,0,2154,2154,2156
+restored,base,2040,TCN,8760,0,2136,2136,2136
+restored,base,2040,TFT,8760,0,2172,2172,2173
+restored,base,2040,TimesFM-3,8760,0,2175,2175,2175
+restored,base,2045,Calendar baseline,8760,0,2195,2195,2197
+restored,base,2045,Chronos-2,8760,0,2146,2146,2146
+restored,base,2045,MLP,8760,0,2213,2213,2216
+restored,base,2045,GAM,8760,0,2208,2208,2208
+restored,base,2045,LightGBM,8760,0,2213,2213,2213
+restored,base,2045,LSTM,8760,0,2220,2220,2221
+restored,base,2045,N-HiTS,8760,0,2223,2223,2224
+restored,base,2045,Random Forest,8760,0,2211,2211,2213
+restored,base,2045,SARIMAX,8760,0,2189,2189,2190
+restored,base,2045,TCN,8760,0,2192,2192,2192
+restored,base,2045,TFT,8760,0,2227,2227,2227
+restored,base,2045,TimesFM-3,8760,0,2224,2224,2224
+restored,base,2050,Calendar baseline,8760,0,2176,2176,2177
+restored,base,2050,Chronos-2,8760,0,2115,2115,2115
+restored,base,2050,MLP,8760,0,2189,2189,2190
+restored,base,2050,GAM,8760,0,2172,2172,2172
+restored,base,2050,LSTM,8760,0,2208,2208,2209
+restored,base,2050,N-HiTS,8760,0,2185,2185,2186
+restored,base,2050,Random Forest,8760,0,2184,2184,2184
+restored,base,2050,SARIMAX,8760,0,2160,2160,2163
+restored,base,2050,TCN,8760,0,2176,2176,2177
+restored,base,2050,TFT,8760,0,2200,2200,2202
+restored,base,2050,TimesFM-3,8760,0,2190,2190,2192
