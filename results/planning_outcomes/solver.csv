@@ -1,0 +1,121 @@
+case,model,year,status,bar_conv_tol,numeric_focus,crossover,constraint,bound,solver
+necp,Calendar baseline,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,Calendar baseline,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,Calendar baseline,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,Calendar baseline,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,Calendar baseline,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Calendar baseline,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,Calendar baseline,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,Calendar baseline,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Calendar baseline,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Calendar baseline,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,Chronos-2,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,Chronos-2,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,Chronos-2,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,Chronos-2,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,Chronos-2,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Chronos-2,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,Chronos-2,2035,2,1e-09,1,1,2.2737367544323206e-13,7.003109203651547e-11,Gurobi 14.0.0
+uncapped,Chronos-2,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Chronos-2,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Chronos-2,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,MLP,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,MLP,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,MLP,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,MLP,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,MLP,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,MLP,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,MLP,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,MLP,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,MLP,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,MLP,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,GAM,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,GAM,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,GAM,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,GAM,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,GAM,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,GAM,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,GAM,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,GAM,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,GAM,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,GAM,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,LightGBM,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,LightGBM,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,LightGBM,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,LightGBM,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,LightGBM,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,LightGBM,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,LightGBM,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,LightGBM,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,LightGBM,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,LightGBM,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,LSTM,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,LSTM,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,LSTM,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,LSTM,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,LSTM,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,LSTM,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,LSTM,2035,2,1e-09,1,1,4.547473508864641e-13,0.0,Gurobi 14.0.0
+uncapped,LSTM,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,LSTM,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,LSTM,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,N-HiTS,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,N-HiTS,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,N-HiTS,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,N-HiTS,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,N-HiTS,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,N-HiTS,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,N-HiTS,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,N-HiTS,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,N-HiTS,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,N-HiTS,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,Random Forest,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,Random Forest,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,Random Forest,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,Random Forest,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,Random Forest,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Random Forest,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,Random Forest,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,Random Forest,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Random Forest,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,Random Forest,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,SARIMAX,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,SARIMAX,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,SARIMAX,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,SARIMAX,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,SARIMAX,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,SARIMAX,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,SARIMAX,2035,2,1e-09,1,1,5.684341886080801e-13,0.0,Gurobi 14.0.0
+uncapped,SARIMAX,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,SARIMAX,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,SARIMAX,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,TCN,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,TCN,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,TCN,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,TCN,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,TCN,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TCN,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,TCN,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,TCN,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TCN,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TCN,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,TFT,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,TFT,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,TFT,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,TFT,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,TFT,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TFT,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,TFT,2035,2,1e-09,1,1,5.4569682106375694e-12,0.0,Gurobi 14.0.0
+uncapped,TFT,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TFT,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TFT,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0
+necp,TimesFM-3,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,TimesFM-3,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+necp,TimesFM-3,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,TimesFM-3,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+necp,TimesFM-3,2050,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TimesFM-3,2030,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,TimesFM-3,2035,2,1e-09,1,1,2.2737367544323206e-13,0.0,Gurobi 14.0.0
+uncapped,TimesFM-3,2040,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TimesFM-3,2045,2,1e-09,1,1,0.0,0.0,Gurobi 14.0.0
+uncapped,TimesFM-3,2050,2,1e-09,1,1,1.9895196601282805e-13,0.0,Gurobi 14.0.0

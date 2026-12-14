@@ -1,0 +1,31 @@
+asset,NECP_max_addition_MW,without_ceilings_max_addition_MW,technical_life_years
+HECombo,0.0,0.0,25
+RHEVelebit,0.0,0.0,25
+hror,0.0,0.0,25
+HRSmallHydro2020,0.0,0.0,25
+TE-TOZagreb,0.0,0.0,25
+HRGasOther2020,0.0,0.0,25
+TEPlomin2,0.0,0.0,25
+TERijeka,0.0,0.0,25
+TEBiomassHR,0.0,0.0,25
+HRBiogas2020,0.0,0.0,25
+HRGeothermal2020,0.0,0.0,25
+NEKrskoHR,0,0,25
+HR_Wind_HR032,national ceiling,unbounded,25
+HR_Wind_HR033,national ceiling,unbounded,25
+HR_Wind_HR034,national ceiling,unbounded,25
+HR_Wind_HR035,national ceiling,unbounded,25
+HR_Wind_HR037,national ceiling,unbounded,25
+HR_Solar_HR_COAST_SOUTH,national ceiling,unbounded,25
+HR_Solar_HR_NORTH_CENTRAL,national ceiling,unbounded,25
+HR_Solar_HR_EAST,national ceiling,unbounded,25
+HRSisakC2020,0.0,0.0,25
+HRCoalIndustrialProxy,0.0,0.0,25
+HROilIndustrialProxy,0.0,0.0,25
+HRJertovec2020,0.0,0.0,25
+HRTE_TO_Osijek,0.0,0.0,25
+HREL_TO_Zagreb_HJ,0.0,0.0,25
+HREL_TO_Zagreb_L,0.0,0.0,25
+HRTE_TO_ZagrebOther,0.0,0.0,25
+HRNewGasCCGT,500.0,500.0,25
+Rooftop PV,national ceiling and on-site demand,on-site demand,25

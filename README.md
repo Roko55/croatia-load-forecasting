@@ -10,6 +10,10 @@ The package covers **2030, 2035, 2040, 2045 and 2050**. Each year contains 12 pr
 
 ![Weekly demand and annual peak ranges for the five planning years](results/planning/h2res/planning-years.png)
 
+## H2RES investment decisions and trade
+
+[Capacity, physical trade and solver checks](results/planning_outcomes/) cover all 120 planning runs. Run `python results/planning_outcomes/verify.py` from the repository root to verify portfolio grouping, compare exports and test how the weight of the last year affects discounted costs.
+
 ## H2RES cost comparisons
 
 [Annual costs, discounted paths and verification instructions](results/costs/) cover 325 fixed-portfolio dispatches. To check the published aggregates with Python 3.12 or newer, run `python results/costs/verify.py` from the repository root. This check does not require the H2RES solver.
