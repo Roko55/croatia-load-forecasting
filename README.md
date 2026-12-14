@@ -10,6 +10,10 @@ The package covers **2030, 2035, 2040, 2045 and 2050**. Each year contains 12 pr
 
 ![Weekly demand and annual peak ranges for the five planning years](results/planning/h2res/planning-years.png)
 
+## H2RES cost comparisons
+
+[Annual costs, discounted paths and verification instructions](results/costs/) cover 325 fixed-portfolio dispatches. To check the published aggregates with Python 3.12 or newer, run `python results/costs/verify.py` from the repository root. This check does not require the H2RES solver.
+
 ## Forecast benchmark
 
 Twelve forecasting workflows generate full-year hourly demand using the Croatian calendar and ERA5 historical weather. The study uses **2019–2022** for model development and **2023–2025** for retrospective comparison of the fixed configurations. **2026** is reserved for the final evaluation.
