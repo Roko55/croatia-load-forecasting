@@ -1,0 +1,14 @@
+code,name
+calendar_recent,Calendar baseline
+sarimax,SARIMAX
+gam_thermal,GAM
+lightgbm_thermal,LightGBM
+random_forest,Random Forest
+ffn,MLP
+tcn_median,TCN
+lstm,LSTM
+nhits,N-HiTS
+tft,TFT
+chronos2,Chronos-2
+timesfm3,TimesFM-3
+direct,Direct plan

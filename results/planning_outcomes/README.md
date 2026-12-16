@@ -1,6 +1,6 @@
 # Capacity decisions and physical trade in Croatia
 
-Run `python results/planning_outcomes/verify.py` from the repository root with Python 3.12 or later. This standard-library check reads the files here and [annual costs](../costs/annual_costs.csv). To redraw Fig. 5, install Matplotlib and run `python results/planning_outcomes/figure5.py`. The figure is written here as PNG, PDF and SVG. Arial is preferred, with DejaVu Sans as fallback.
+Run `python results/planning_outcomes/verify.py` from the repository root with Python 3.12 or later. This standard-library check reads the files here and [annual costs](../costs/annual_costs.csv). To redraw Figs. 4 and 5, install Matplotlib and run `python results/planning_outcomes/capacity_figures.py`. The script writes separate PNG, SVG and PDF files under `figures/`, plus the percentage differences in `Fig5_data.csv`. The older `figure5.py` reproduces the combined chart from an earlier version.
 
 ## What was selected
 
@@ -11,9 +11,9 @@ Run `python results/planning_outcomes/verify.py` from the repository root with P
 
 ## How to read the comparisons
 
-[planning_trade.csv](planning_trade.csv) reports physical trade in TWh under each model’s **own** planning demand. For Fig. 4, within each NECP year divide exports by calendar exports, subtract one and multiply by 100. These flows include the Croatian allocation from Krško and differ from market settlement. The [cost comparisons](../costs/) instead use shared demand to test fixed portfolios.
+[planning_trade.csv](planning_trade.csv) reports physical trade in TWh under each model’s **own** planning demand. For Fig. 3, within each NECP year divide exports by calendar exports, subtract one and multiply by 100. These flows include the Croatian allocation from Krško and differ from market settlement. The [cost comparisons](../costs/) instead use shared demand to test fixed portfolios.
 
-For Fig. 5 the upper panels show capacity in service, with the median across models for the case without ceilings. The lower panels show individual 2050 capacities. The 250 MW added in 2045 without ceilings remain in service in 2050.
+Figure 4 shows capacity in service, using the median across models without ceilings. Figure 5 compares individual 2050 capacities without ceilings against the calendar model. Both technologies use the same percentage scale and models are ordered by solar capacity. The 250 MW added in 2045 without ceilings remain in service in 2050.
 
 Discounted costs count 2030–2050 inclusive. The alternative calculation repeats the 2050 annual cost for four more years, with the same 5% discount rate. It checks the weight of the last block only. There are no new investment decisions, dispatch runs or forecasts for 2051–2054.
 

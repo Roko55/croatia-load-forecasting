@@ -58,7 +58,7 @@ def audit():
                    for y in YEARS for tech in ("solar", "wind")) for m in models}
     assert len(paths) == 12
     print("PASS: 155 groups, 120 plans, 12 distinct paths without ceilings.")
-    print("Fig. 4: physical exports relative to calendar (%)")
+    print("Fig. 3: physical exports relative to calendar (%)")
     for m in models:
         print(m, [round(100*(float(flows["necp",y,m]["Physical exports (TWh)"]) /
                             float(flows["necp",y,CAL]["Physical exports (TWh)"])-1), 3) for y in YEARS])
