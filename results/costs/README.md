@@ -1,5 +1,7 @@
 # Annual net system costs for Croatian electricity planning
 
+For the manuscript use only low, base and high. The other 65 dispatches are retained for archival reproducibility and excluded from manuscript comparisons.
+
 From this directory, run `python verify.py` with Python 3.12 or newer and assertions enabled. The script uses the standard library. The files report aggregate model outputs in constant 2025 EUR. These data allow checks of the cost comparisons, not a reconstruction of hourly dispatch.
 
 ## Annual costs

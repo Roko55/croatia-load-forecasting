@@ -56,15 +56,15 @@ save("timesfm_minus_chronos_2024.csv", [diff])
 
 operating = read("costs/annual_costs.csv")
 prices = []
-for case in ["low","base","high","half"]:
+for case in ["low","base","high"]:
     for y in range(2030,2051,5):
         group = [r for r in operating if r["schedule"]=="main" and r["price"]==case and int(r["year"])==y]
         base, = [float(r["annual_net_EUR"]) for r in group if r["capacity"]=="NECP"]
         values = [float(r["annual_net_EUR"]) for r in group if r["capacity"]=="without ceilings"]
         assert len(values)==12 and base>0
-        assert min(values)>base if case=="half" else max(values)<base
+        assert max(values)<base
         prices.append(dict(price_case=case,year=y,NECP_million_EUR=base/1e6,
                            median_no_ceilings_million_EUR=median(values)/1e6,
                            savings_pct=100*(1-median(values)/base)))
 save("Fig7_data.csv",prices)
-print("Checked 195 planning/dispatch pairs, three decision comparisons and 20 price cases by year.")
+print("Checked 195 planning/dispatch pairs, three decision comparisons and 15 price cases by year.")

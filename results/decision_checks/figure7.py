@@ -26,27 +26,22 @@ def axes(x,y,ww,h):
  ax=fig.add_axes([x/W,1-(y+h)/H,ww/W,h/H]);ax.spines[:].set_visible(False);ax.grid(axis='y',color=line,lw=.55);ax.set_axisbelow(True);ax.tick_params(length=0,pad=4,labelsize=8.5)
  return ax
 years=[2030,2035,2040,2045,2050]
-new(209)
+new(201)
 price=read(w/'Fig7_data.csv')
-tx(2,9,'Annual savings without ceilings relative to the NECP plan (%)',9.7,True)
-tx(2,30,'a   Import and export prices',9.25,True)
-tx(286,30,'b   Export price only',9.25,True)
-tx(286,47,'−50% for exports, import price unchanged',8.4)
-for j,(lab,col) in enumerate([('−15%','#A7C9D9'),('Reference','#508BA6'),('+15%','#174865')]):
- x=4+j*84
- box(x,43,9,7,col);tx(x+13,47,lab,8.7)
-for left,width,keys in [(27,235,['low','base','high']),(310,162,['half'])]:
- ax=axes(left,60,width,111)
- ax.set(xlim=(-.5,4.5),ylim=(-20,60),yticks=range(-20,61,20))
- ax.set_xticks(range(5),years,fontsize=8.5)
- ax.axhline(0,color=muted,lw=.8)
- for j,key in enumerate(keys):
-  data=[t for t in price if t['price_case']==key]
-  assert [int(t['year']) for t in data]==list(years)
-  val=[float(t['savings_pct']) for t in data]
-  if key=='half':
-   ax.bar(range(5),val,width=.55,color=rust)
-   ax.text(2,30,'Higher costs in all five years',ha='center',color=rust,fontsize=8.6)
-  else:ax.bar([i+.26*(j-1) for i in range(5)],val,width=.235,color=['#A7C9D9','#508BA6','#174865'][j])
- tx(left+width/2,201,'Planning year',8.6,False,'center')
+tx(2,10,'Annual savings without ceilings relative to the NECP plan (%)',9.7,True)
+tx(2,30,'Wholesale price',8.9)
+ax=axes(26,46,W-32,126)
+ax.set(xlim=(-.5,4.5),ylim=(0,60),yticks=range(0,61,10))
+ax.set_xticks(range(5),years,fontsize=9)
+ax.axhline(0,color=muted,lw=.7)
+for j,(key,label,col) in enumerate([('low','−15%','#A7C9D9'),('base','Reference','#508BA6'),('high','+15%','#174865')]):
+ x=107+104*j
+ box(x,26,10,8,col);tx(x+15,30,label,9)
+ data=[t for t in price if t['price_case']==key]
+ assert [int(t['year']) for t in data]==list(years)
+ values=[float(t['savings_pct']) for t in data]
+ assert all(0<v<60 for v in values)
+ ax.bar([i+.235*(j-1) for i in range(5)],values,width=.21,color=col)
+tx(248,195,'Planning year',8.7,False,'center')
+
 save(7)

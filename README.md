@@ -6,6 +6,9 @@ See [planning assumptions and solar profiles](results/assumptions/) for the five
 
 [Decision checks](results/decision_checks/) reproduce the fixed model selection rule, the 2024 cost comparison and Figure 7. The folder documents hourly exchange, hydro storage and solver checks.
 
+## Manuscript V4
+Start with the [study workflow](results/decision_checks/figure1.py). The twelve forecasts select capacity. Costs are then compared at identical hourly test demand. [Figure 6](results/model_comparison/) uses percentages for both forecast error and extra cost. [Figure 7](results/decision_checks/) uses only the three symmetric wholesale price cases. The original 2023 analysis reports 125 planning runs and 265 operating runs (260 archived schedule and price records plus five reference results). The [matched-year comparison](results/matched_years/) uses a separately recalculated 2023 baseline. See [wind profile checks](results/decision_checks/wind_availability.csv).
+
 ## H2RES demand inputs
 
 [Download the hourly profiles](results/planning/h2res/) · [H2RES import and reproduction guide](docs/h2res-demand.md) · [Planning methodology and sources](docs/planning.md)
@@ -22,7 +25,7 @@ The package covers **2030, 2035, 2040, 2045 and 2050**. Each year contains 12 pr
 
 ## H2RES cost comparisons
 
-[Annual costs, discounted paths and verification instructions](results/costs/) cover 325 fixed-portfolio dispatches. To check the published aggregates with Python 3.12 or newer, run `python results/costs/verify.py` from the repository root. This check does not require the H2RES solver.
+[Annual costs, discounted paths and verification instructions](results/costs/) cover the complete archive of 325 fixed-portfolio dispatches. Select low, base and high for the 260 records used in V4. To check the published aggregates with Python 3.12 or newer, run `python results/costs/verify.py` from the repository root. This check does not require the H2RES solver.
 
 [Accuracy and investment costs](results/model_comparison/) links all 12 demand models to their base-case costs (Figure 6) and compares annual rankings within each matched historical year (Table 4). Run `python results/model_comparison/compare.py` to reproduce both comparisons.
 

@@ -67,6 +67,10 @@ def main():
                            distance_2030_MW=distance[name],cost_EUR=cost,reference_EUR=r["direct_EUR"],
                            excess_EUR=cost-float(r["direct_EUR"]),excess_pct=r["difference_pct"],
                            net_trade_revenue_EUR=revenue,other_costs_EUR=other))
+    cal_error = next(v["shape_MAE_MW"] for v in detail if v["model"] == "Calendar baseline")
+    for v in detail:
+        v["shape_pct_calendar"] = 100*v["shape_MAE_MW"]/cal_error
+        assert abs(float(v["excess_pct"])-100*v["excess_EUR"]/float(v["reference_EUR"]))<1e-8
     write(args.out/"base_models.csv",detail)
     costs = {r["model"]:r["cost_EUR"] for r in detail}
     other = {r["model"]:r["other_costs_EUR"] for r in detail}
@@ -92,6 +96,7 @@ def main():
         reduced = {m:v for m,v in a.items() if m not in ("chronos2","timesfm3")}
         comparison.append(dict(year=year,lowest_shape_MAE=names[best],lowest_cost=names[cheapest],
                                spearman=rho(a,b),accuracy_winner_gap_EUR=b[best]-b[cheapest],
+                               accuracy_winner_gap_pct=100*(b[best]/b[cheapest]-1),
                                spread_pct=100*(max(b.values())/min(b.values())-1),
                                rho_without_pretrained=rho(reduced,b)))
         if year=="2023":
