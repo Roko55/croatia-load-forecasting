@@ -31,3 +31,15 @@ All monetary amounts use 2025 euros. These are scenario assumptions, not observe
 * [Limits](limits.csv) records the national NECP scenario, storage stock and the physical exchange envelope. Solar starts at 1,372.582 MW and wind at 1,281.85 MW. Reference headroom subtracts opening capacity only. Rooftop and utility solar share one national ceiling. The bounds on individual wind and utility solar options derive from national maxima. There are no independent regional quotas. The uncapped case removes these bounds along with the two national ceilings. Battery and trade constraints remain. The exchange sums integrate hourly physical limits, not realised imports or exports.
 
 The checks compare fifteen capital rates with published planning records. The remaining inputs document model settings. They cannot independently establish solver behaviour for unselected options or reconstruct restricted hourly data. Full optimisation requires the study implementation, source inputs and a compatible solver.
+
+## Which runs enter the comparisons?
+
+| Analysis | Planning runs | Operating runs | Contents |
+|---|---:|---:|---|
+| 2023 base case, schedules and prices | 125 | 330 | Two sets of 12 forecast models and one uncapped reference, each at five dates. Operating checks use the shared NECP portfolio, 12 uncapped plans and the reference as described in the [cost archive](../costs/). |
+| Matched years | 195 | 195 | Three historical years × 13 plans × five dates. Includes the 2024 ERA5 records below. |
+| Additional 2024 solar records | 60 | 60 | Renewables.ninja only, 12 forecast models × five dates. Neither solar median includes the reference plan. |
+
+Run `python results/assumptions/examples.py` from the repository root. This checks that the 60 [Renewables.ninja records](../historical_inputs/capacity_and_checks.csv) and their [ERA5 counterparts](../matched_years/annual.csv) match on model, date, test demand and price identifiers, with distinct planning and operating receipts. Only the Renewables.ninja records add to the matched-year sample for this comparison. The script checks their archived maximum violations. The [matched-year diagnostics](../decision_checks/quality.csv) cover the 195 pairs separately. Run `python results/historical_inputs/recompute.py` to reconcile annual costs with the component ledger.
+
+The same script checks the two alternative demand calculations in Section 4.1. It reconstructs the annual scaling factor from the published energy bias and compares each profile with the corresponding H2RES input. It also reports calendar-model additions in the uncapped case and computes 2050 fuel plus carbon cost for new combined-cycle gas capacity. The latter excludes operating and capital charges.
