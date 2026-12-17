@@ -13,7 +13,8 @@ With solar and wind targets treated as ceilings, all models selected the same as
 | What did H2RES build? | [Capacity and trade](results/planning_outcomes/) · [Costs and limits](results/assumptions/) |
 | Did accuracy reduce cost? | [Figure 6 and Table 4](results/model_comparison/) · [Model selection](results/decision_checks/decisions.csv) |
 | Did the historical year matter? | [Table 3](results/matched_years/) · [Wind availability](results/decision_checks/wind_availability.csv) |
-| Did prices change the comparison? | [Figure 7](results/decision_checks/Fig7_data.csv) · [Cost archive](results/costs/) |
+| What if wholesale prices change? | [Figure 7](results/decision_checks/Fig7_data.csv) · [Cost archive](results/costs/) |
+| What if exports alone earn less? | [Separate export price test](results/costs/export_price.csv) |
 
 The base case uses 2023 demand and weather with Renewables.ninja solar profiles. To compare years, we use the same ERA5 solar method for 2023, 2024 and 2025 and select investments separately for each year. Use the recalculated 2023 baseline for Tables 3 and 4.
 
@@ -25,6 +26,7 @@ From the repository root, use Python 3.12 or later. These commands check publish
 python results/model_comparison/compare.py
 python results/matched_years/reproduce.py
 python results/decision_checks/verify.py
+python results/costs/export_price.py
 ```
 
 See the [forecast reproduction guide](docs/reproduction.md), [development scores](docs/results.md), [model settings](configs/model-settings.json) and [operating checks](results/decision_checks/). Repeating the optimisations requires the study implementation of H2RES, source inputs and a compatible solver.

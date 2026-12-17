@@ -10,7 +10,7 @@ Run `python results/decision_checks/verify.py` from the repository root with Pyt
 
 ## Hourly accounting
 
-Use positive values for imports. With signed net purchases M and the Croatian share of Krško K, physical net imports are F = M + K. K incurs generation costs. It uses interconnection capacity and is excluded from domestic generation in the physical balance. Both M and F must stay between their respective negative export and positive import limits. The model also reserves space on the Slovenian link for K. A single signed market position gives purchases max(M,0) and sales max(−M,0). At a common price p the market charge is pM. The physical exchange penalty uses absolute flow.
+Use positive values for imports. With signed net purchases M and the Croatian share of Krško K, physical net imports are F = M + K. K incurs generation costs. It uses interconnection capacity and is excluded from domestic generation in the physical balance. Both M and F must stay between their respective negative export and positive import limits. The model also reserves space on the Slovenian link for K. A single signed market position gives purchases max(M,0) and sales max(−M,0). At a common price p the market charge is pM. In the [export price stress test](../costs/export_price.csv), it is p max(M,0) − 0.5p max(−M,0). This adjustment applies to market sales only. The physical exchange penalty uses absolute flow.
 
 The fleet in each block comprises surviving existing assets, surviving committed additions and current builds. Investment in the next block is provisional. The model fixes only the first block's additions before advancing. [Investment rates](../assumptions/) and [opening stock](../planning_outcomes/opening_assets.csv) complement the manuscript.
 
