@@ -1,0 +1,20 @@
+{
+  "years": {
+    "2023": {
+      "weather_sha256": "db8aaaf2cf2691bbed3a9114c15e9faae6c3fcdb8883fc9ec47b794a38e0445c",
+      "load_sha256": "9e2b90bc462cf1961439bfc6636ef913a65897b796866f8254e27f2659a59114",
+      "solar_source": "common 2023-calibrated ERA5 irradiation proxy"
+    },
+    "2024": {
+      "weather_sha256": "392abd37bca31843aa70cb38a029c23f7550cba2c8d3f64c4aae2ca61827eaaa",
+      "load_sha256": "bbadbfe5c709424fb682a79d63c322a5d32d187489c7708f4dee3d0ef3970ebc",
+      "solar_source": "common 2023-calibrated ERA5 irradiation proxy"
+    },
+    "2025": {
+      "weather_sha256": "fc6708091e4abea6f227b4bc7e6cab0a1def6aa07691d4aa6099813d7edce772",
+      "load_sha256": "a09cce543c92b1edc911ef671be59b268626fe1620d0d8c4dacc1c78286b9ad8",
+      "solar_source": "common 2023-calibrated ERA5 irradiation proxy"
+    }
+  },
+  "workers_per_year": 6
+}

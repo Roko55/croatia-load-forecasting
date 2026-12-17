@@ -1,0 +1,18 @@
+# Matched demand, wind and solar sensitivity in Croatia
+
+From the repository root run `python results/matched_years/reproduce.py` using Python 3.11 or later. No other packages or network access are needed. It checks 195 annual records, sums the cost components, checks 36 discounted model costs against the three reference plans and verifies the rankings. It rebuilds [Table 3](table3.csv), [the changes for all five planning years](comparison.csv) and [the underlying model values](model_values.csv). The script does not invoke H2RES. All monetary values are constant 2025 euros.
+
+For each historical year, the twelve models and one reference plan (code direct) each have five investment decisions and five operating checks. Solar and wind ceilings and their derived regional limits are removed. Annual electricity targets, hydrology, sector scheduling rules and the reference price series are held fixed across the historical input sets. Operating checks use the same test demand within each historical and planning year. Charging and thermal loads are constructed for each historical calendar. The UTC leap day is removed from the 2024 planning inputs only.
+
+Solar availability for all three years is a proxy. We retrieved hourly ERA5 irradiance for the three original locations through Open-Meteo (see source.txt and boundary_url.txt). The array tilt is 35 degrees and the azimuth is due south. The preceding-hour irradiance is indexed at the beginning of that hour. For each region we multiply irradiance by the sum of the 2023 Renewables.ninja capacity factors divided by the sum of the corresponding irradiances. See solar_validation.csv for these multipliers and the independent 2024 comparison. This sensitivity series has a separate 2023 baseline. Do not mix it with the original Renewables.ninja profiles, or with the earlier test changing only 2025 demand.
+
+Columns with cost_ give signed cost components in euros. Negative sale credits reduce net cost. Annual dispatch represents the five years starting in each planning year, except 2050 counted once. Discounting is to 2030 at 5%. Each percentage change compares the same model with its 2023 value. Table 3 reports medians of these twelve ratios, excluding the reference. The spread in summary.csv compares the highest and lowest model costs within one historical input set. Codes map to names in model_names.csv.
+
+The input, plan, operation and hourly hashes identify archived source records. These aggregate data do not include restricted hourly series or solver code. The run log retained the original interrupted 2030 TFT operation with 2023 inputs. The completed rerun on identical inputs is counted once.
+
+
+## Scope and provenance
+
+The annual file contains 195 pairs of investment and dispatch results (390 optimisations). This is the matched-year sensitivity only. It has a recalculated 2023 denominator. The [earlier analysis](../historical_inputs/) uses a different solar method and changed demand alone in 2025. Calculations from the two sets should be kept separate.
+
+Wind uses ERA5 at 100 m for 29 sites with capacity weighting in five regions. Solar irradiance data are from [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) using ERA5. The annual sum of each original 2023 solar series divided by the annual sum of irradiance gives the regional multiplier. Its values and the 2024 check are in [solar_validation.csv](solar_validation.csv). Raw historical weather and hourly solver records are outside this aggregate package. The hashes identify the archived inputs and solver receipts. Repeating the optimisation requires the study-specific H2RES implementation, a solver and the underlying input series.

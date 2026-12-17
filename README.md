@@ -20,7 +20,9 @@ The package covers **2030, 2035, 2040, 2045 and 2050**. Each year contains 12 pr
 
 [Annual costs, discounted paths and verification instructions](results/costs/) cover 325 fixed-portfolio dispatches. To check the published aggregates with Python 3.12 or newer, run `python results/costs/verify.py` from the repository root. This check does not require the H2RES solver.
 
-[Historical input sensitivity and reference plans](results/historical_inputs/) add 135 planning runs and 135 operating runs. Run `python results/historical_inputs/recompute.py` to reproduce the cheapest model and the percentage cost spread across twelve models for each set of historical inputs. The 2024 test changes demand, wind and solar together. The 2025 test changes demand only.
+[Matched demand, wind and solar sensitivity for Table 3](results/matched_years/) covers 195 investment and 195 operating runs. Run `python results/matched_years/reproduce.py` to verify discounted costs and rebuild [Table 3](results/matched_years/table3.csv). Each model is compared with its own recalculated 2023 baseline. Hydrology is fixed.
+
+[Earlier historical-input tests](results/historical_inputs/) are retained for comparison. They use the original solar series and vary only demand for 2025.
 
 ## Forecast benchmark
 
