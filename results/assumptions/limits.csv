@@ -1,0 +1,6 @@
+year,solar_total_ceiling_mw,wind_total_ceiling_mw,solar_reference_headroom_mw,wind_reference_headroom_mw,battery_existing_in_service_mw,battery_existing_in_service_mwh,battery_optional_surviving_stock_headroom_mw,battery_optional_usable_ac_storage_headroom_mwh,battery_total_including_legacy_ceiling_mw,import_min_MW,import_max_MW,import_sum_MWh,export_min_MW,export_max_MW,export_sum_MWh
+2030,2382,2268,1009.418,986.15,61,121.44,190,760,251,3450.0,3600.0,31022400.0,3250.0,3400.0,29270400.0
+2035,3621,2915.5,2248.418,1633.65,61,121.44,190,760,251,3450.0,3600.0,31022400.0,3250.0,3400.0,29270400.0
+2040,4860,3563,3487.418,2281.15,60,120,190,760,250,3450.0,3600.0,31022400.0,3250.0,3400.0,29270400.0
+2045,5315,3958,3942.418,2676.15,0,0,250,1000,250,3450.0,3600.0,31022400.0,3250.0,3400.0,29270400.0
+2050,5770,4353,4397.418,3071.15,0,0,250,1000,250,3450.0,3600.0,31022400.0,3250.0,3400.0,29270400.0
