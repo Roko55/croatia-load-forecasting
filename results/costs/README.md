@@ -1,14 +1,18 @@
-# Annual net system costs for Croatian electricity planning
+# Fixed-investment costs
 
-For the manuscript use only low, base and high. The other 65 dispatches are retained for archival reproducibility and excluded from manuscript comparisons.
+Run `python results/costs/verify.py` from the repository root with Python 3.12+. It checks the archive without a solver.
 
-From this directory, run `python verify.py` with Python 3.12 or newer and assertions enabled. The script uses the standard library. The files report aggregate model outputs in constant 2025 EUR. These data allow checks of the cost comparisons, not a reconstruction of hourly dispatch.
+[Annual costs](annual_costs.csv) cover one shared NECP plan and twelve plans without ceilings at five dates. Investments stay fixed. The paper compares 260 records with a common hourly purchase and sale price, plus five [reference plan records](../historical_inputs/).
 
-## Annual costs
+| Schedule | Price codes | Records | Use |
+|---|---|---:|---|
+| `restored` | `base` | 65 | Planned sector schedules |
+| `main` | `low`, `base`, `high` | 195 | Alternative schedules at 85%, 100% and 115% of the reference price |
+| `main` | `half` | 65 | Separate archive case with unequal purchase and sale prices |
 
-[annual_costs.csv](annual_costs.csv) contains one row per fixed-portfolio dispatch. For each year and price setting within each schedule there are twelve plans without solar and wind ceilings and one shared portfolio subject to ceilings derived from Croatia’s National Energy and Climate Plan (NECP). All plans were selected at reference prices. The main test uses alternative passenger charging and thermal schedules. The restored test uses the planning schedules. Both use a residual based on measured 2023 demand. Price codes base, low and high mean 100%, 85% and 115% of the reference series for purchases and sales. The `half` case reduces only sales prices to 50%.
+The archive case halves the sale price alone. It reverses the cost comparison between capacity regimes in all five years. It is excluded from Figure 7 because that figure varies a single wholesale price for both directions. No investment decision is reoptimised.
 
-Net market cost is purchases minus sales revenue. Other costs are the remaining annual charges. Blank components for the shared NECP portfolio in the main test are omitted, not zero.
+Net market cost is purchases minus sales revenue. Other costs are the remaining annual charges. For missing NECP components in `main`, see [dispatch checks](../planning_outcomes/dispatch_checks.csv).
 
 ## Discounted costs
 

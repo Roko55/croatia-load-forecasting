@@ -1,6 +1,6 @@
 # Capacity decisions and physical trade in Croatia
 
-Run `python results/planning_outcomes/verify.py` from the repository root with Python 3.12 or later. This standard-library check reads the files here and [annual costs](../costs/annual_costs.csv). To redraw Figs. 4 and 5, install Matplotlib and run `python results/planning_outcomes/capacity_figures.py`. The script writes separate PNG, SVG and PDF files under `figures/`, plus the percentage differences in `Fig5_data.csv`. The older `figure5.py` reproduces the combined chart from an earlier version.
+Run `python results/planning_outcomes/verify.py` from the repository root with Python 3.12 or later. This standard-library check reads the files here and [annual costs](../costs/annual_costs.csv). To redraw Figs. 4 and 5, install Matplotlib and run `python results/planning_outcomes/capacity_figures.py`. The script writes separate PNG, SVG and PDF files under `figures/`, plus the percentage differences in `Fig5_data.csv`. Use `figure5.py` for a combined capacity chart.
 
 ## What was selected
 
@@ -19,9 +19,9 @@ Discounted costs count 2030–2050 inclusive. The alternative calculation repeat
 
 ## Fixed portfolios and shared demand
 
-[dispatch_trade.csv](dispatch_trade.csv) contains the 65 annual physical trade results at reference prices under the main test demand. Each year has one shared NECP portfolio and twelve plans selected without ceilings. These are the data for the comparison of physical exports in 2040.
+[dispatch_trade.csv](dispatch_trade.csv) contains the 65 annual physical trade results at reference prices under the alternative sector schedules (`main`). Each year has one shared NECP portfolio and twelve plans selected without ceilings. These are the data for the comparison of physical exports in 2040.
 
-[dispatch_checks.csv](dispatch_checks.csv) covers all 325 fixed-portfolio runs. Each annualised objective is in 2025 EUR. Net market cost is purchases minus sales revenue. Other costs sum the remaining ledger entries independently. The code checks their sum against the objective to within EUR 0.001. This file includes the 20 shared NECP cost splits omitted in the original annual costs table. Status 2 indicates solver optimality within tolerances. The maximum recorded violation is in model units. These checks do not require access to individual hourly records.
+[dispatch_checks.csv](dispatch_checks.csv) covers all 325 archived fixed-portfolio runs, including the 65 outside the symmetric price comparison. Each annualised objective is in 2025 EUR. Net market cost is purchases minus sales revenue. Other costs sum the remaining ledger entries independently. The code checks their sum against the objective to within EUR 0.001. This file includes 20 shared NECP cost splits missing from annual_costs.csv. Status 2 indicates solver optimality within tolerances. The maximum recorded violation is in model units. These checks do not require access to individual hourly records.
 
 ## Discounting, ranks and exchange limits
 

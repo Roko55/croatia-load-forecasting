@@ -6,7 +6,7 @@ Run `python results/assumptions/verify.py` from the repository root with Python 
 
 * The original 2023 case uses Renewables.ninja solar profiles. Compare demand models within each investment regime in [planning outcomes](../planning_outcomes/) and [operating costs](../costs/).
 * To compare historical years, use only [matched years](../matched_years/). Recalculate 2023 with the same solar method as 2024 and 2025. Demand, wind and solar follow the selected year. Annual targets, prices and hydrology stay fixed. For each year, the twelve models and one reference plan each have five investment decisions and five fixed-investment dispatch results. The reference plan uses the test demand during planning. All these comparisons remove the national wind and solar ceilings.
-* To examine sensitivity to the solar method, compare each year with itself. Use the original uncapped 2023 results and [earlier 2024 results](../historical_inputs/) alongside the matched runs below. Exclude the earlier 2025 run because it retained 2023 wind and solar.
+* To examine sensitivity to the solar method, compare each year with itself. Use the original uncapped 2023 results and [2024 Renewables.ninja results](../historical_inputs/) alongside the matched runs below. The 2025 demand-only case retains 2023 wind and solar and cannot isolate the solar method.
 
 ## Solar profiles
 
@@ -23,7 +23,7 @@ Each cell is the median across twelve forecast-based plans excluding the referen
 
 ## Planning inputs
 
-All monetary amounts use 2025 euros. These are scenario assumptions, not observed future prices. The series were compiled from the archived finance controls, national capacity configuration and model settings. The national cost overrides for solar, wind and storage take precedence over preliminary technology costs.
+All monetary amounts use 2025 euros. These are scenario assumptions, not observed future prices. The series were compiled from the archived finance controls, national capacity configuration and model settings. The national configuration sets investment costs for solar, wind and storage.
 
 * [Investment](investment.csv) covers all five options, including unselected ones. Wind, solar and four-hour battery capital costs use Croatian NECP inputs converted from EUR 2020 per kW by multiplying by 1.2562405446293496 and 1,000. Gas capital and non-storage operating rates use the study finance controls. Fixed operation and maintenance follows the operating year. Each vintage retains its annual capital payment computed as investment times 0.05 divided by (1 minus 1.05 raised to the negative financial lifetime). The model considers two consecutive blocks, commits only the first and stops in 2050. The cost comparison counts 2030–2049 in five-year blocks and 2050 once, discounted to 2030.
 * Battery cost per internal MWh equals cost per MW of AC output times sqrt(0.92) divided by four. Each direction has efficiency sqrt(0.92). Variable costs apply on charging and internal discharge. The rooftop objective includes a separate EUR 0.01 per MWh penalty on unused grid offers. The offer basis is 882.606 MWh per MW per year. This penalty is outside the capital rate.
