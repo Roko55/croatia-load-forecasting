@@ -5,7 +5,7 @@ These aggregate results extend the original [cost archive](../costs/). The files
 
 From the repository root, run `python results/historical_inputs/recompute.py` with Python 3.12+ to check all 195 annual observations and 36 discounted differences. No network or solver is needed for the checks.
 
-All tests use reference prices, no national solar and wind ceilings or derived regional limits, and unchanged sector schedules between planning and dispatch. All share the original hydropower assumptions and annual targets. Dates in 2030–2050 denote investment decisions. The chronology column identifies historical source years, not the dates of investment.
+All tests use reference prices, no national solar and wind ceilings or derived limits on individual projects, and unchanged sector schedules between planning and dispatch. All share the original hydropower assumptions and annual targets. Dates in 2030–2050 denote investment decisions. The chronology column identifies historical source years, not the dates of investment.
 
 - 2023 uses the base inputs. The 60 model-specific observations already existed.
 - 2024 changes demand, wind and solar. The UTC leap day is excluded only for planning and operation. Historical error retains the full leap year.

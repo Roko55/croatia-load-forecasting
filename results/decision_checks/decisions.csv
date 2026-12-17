@@ -1,0 +1,4 @@
+year,selected,vs_calendar_EUR,vs_calendar_pct,ten_lowest_error,ten_lowest_cost,ten_spread_pct
+2023,lightgbm_thermal,-214830.00343608856,-0.0034089554795251643,lightgbm_thermal,lstm,0.00849362630812589
+2024,lightgbm_thermal,309647.7886285782,0.004182061550364492,lightgbm_thermal,lstm,0.07090460200791515
+2025,lightgbm_thermal,-387983.3776769638,-0.005634907021813616,ffn,sarimax,0.03560138615619213

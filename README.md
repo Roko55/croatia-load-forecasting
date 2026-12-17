@@ -4,6 +4,8 @@ This project compares 12 models of Croatian hourly electricity demand and uses t
 
 See [planning assumptions and solar profiles](results/assumptions/) for the five investment options, fuel and carbon prices, capacity limits and the comparison of solar methods within each historical year.
 
+[Decision checks](results/decision_checks/) reproduce the fixed model selection rule, the 2024 cost comparison and Figure 7. The folder documents hourly exchange, hydro storage and solver checks.
+
 ## H2RES demand inputs
 
 [Download the hourly profiles](results/planning/h2res/) · [H2RES import and reproduction guide](docs/h2res-demand.md) · [Planning methodology and sources](docs/planning.md)
