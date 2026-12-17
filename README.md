@@ -20,6 +20,8 @@ The package covers **2030, 2035, 2040, 2045 and 2050**. Each year contains 12 pr
 
 [Annual costs, discounted paths and verification instructions](results/costs/) cover 325 fixed-portfolio dispatches. To check the published aggregates with Python 3.12 or newer, run `python results/costs/verify.py` from the repository root. This check does not require the H2RES solver.
 
+[Accuracy and investment costs](results/model_comparison/) links all 12 demand models to their base-case costs (Figure 6) and compares annual rankings within each matched historical year (Table 4). Run `python results/model_comparison/compare.py` to reproduce both comparisons.
+
 [Matched demand, wind and solar sensitivity for Table 3](results/matched_years/) covers 195 investment and 195 operating runs. Run `python results/matched_years/reproduce.py` to verify discounted costs and rebuild [Table 3](results/matched_years/table3.csv). Each model is compared with its own recalculated 2023 baseline. Hydrology is fixed.
 
 [Earlier historical-input tests](results/historical_inputs/) are retained for comparison. They use the original solar series and vary only demand for 2025.
